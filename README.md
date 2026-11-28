@@ -5,9 +5,9 @@ Sou CTO da [EncryptHost](https://encrypthost.com.br) e construo produto inteiro,
 ### Produtos que eu construo e mantenho no ar
 
 <p align="center">
-<a href="https://digifood.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/digifood-escuro.svg"><img src="assets/produtos/digifood-claro.svg" alt="DigiFood: Delivery próprio sem comissão, PDV e salão, pedidos e estoque num sistema só." width="280"></picture></a>
-<a href="https://conneia.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/conneia-escuro.svg"><img src="assets/produtos/conneia-claro.svg" alt="ConneIA: Atende no WhatsApp 24 horas com IA, organiza as conversas num CRM e marca horário na agenda." width="280"></picture></a>
-<a href="https://encrypthost.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/encrypthost-escuro.svg"><img src="assets/produtos/encrypthost-claro.svg" alt="EncryptHost: Sites, lojas e sistemas sob medida, com a infraestrutura embaixo e suporte depois que entra no ar." width="280"></picture></a>
+<a href="https://digifood.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/digifood-escuro.svg"><img src="assets/produtos/digifood-claro.svg" alt="DigiFood: Delivery próprio sem comissão, PDV e salão, pedidos e estoque num sistema só." width="272"></picture></a>
+<a href="https://conneia.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/conneia-escuro.svg"><img src="assets/produtos/conneia-claro.svg" alt="ConneIA: Atende no WhatsApp 24 horas com IA, organiza as conversas num CRM e marca horário na agenda." width="272"></picture></a>
+<a href="https://encrypthost.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/produtos/encrypthost-escuro.svg"><img src="assets/produtos/encrypthost-claro.svg" alt="EncryptHost: Sites, lojas e sistemas sob medida, com a infraestrutura embaixo e suporte depois que entra no ar." width="272"></picture></a>
 </p>
 
 ### Como eu trabalho
@@ -21,45 +21,44 @@ Sou CTO da [EncryptHost](https://encrypthost.com.br) e construo produto inteiro,
 <p align="center">
 <sub><b>LINGUAGENS</b></sub>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/javascript-escuro.svg"><img src="assets/stack/javascript-claro.svg" alt="JavaScript" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/typescript-escuro.svg"><img src="assets/stack/typescript-claro.svg" alt="TypeScript" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/php-escuro.svg"><img src="assets/stack/php-claro.svg" alt="PHP" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/lua-escuro.svg"><img src="assets/stack/lua-claro.svg" alt="Lua" width="88"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/javascript-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/javascript-escuro.svg"><img src="assets/stack/javascript-claro.svg" alt="JavaScript"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/typescript-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/typescript-escuro.svg"><img src="assets/stack/typescript-claro.svg" alt="TypeScript"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/php-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/php-escuro.svg"><img src="assets/stack/php-claro.svg" alt="PHP"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/lua-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/lua-escuro.svg"><img src="assets/stack/lua-claro.svg" alt="Lua"></picture>
 </p>
 
 <p align="center">
 <sub><b>BACK-END E DADOS</b></sub>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/node-js-escuro.svg"><img src="assets/stack/node-js-claro.svg" alt="Node.js" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/express-escuro.svg"><img src="assets/stack/express-claro.svg" alt="Express" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/next-js-escuro.svg"><img src="assets/stack/next-js-claro.svg" alt="Next.js" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/mariadb-escuro.svg"><img src="assets/stack/mariadb-claro.svg" alt="MariaDB" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/sqlite-escuro.svg"><img src="assets/stack/sqlite-claro.svg" alt="SQLite" width="88"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/node-js-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/node-js-escuro.svg"><img src="assets/stack/node-js-claro.svg" alt="Node.js"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/express-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/express-escuro.svg"><img src="assets/stack/express-claro.svg" alt="Express"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/mariadb-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/mariadb-escuro.svg"><img src="assets/stack/mariadb-claro.svg" alt="MariaDB"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/sqlite-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/sqlite-escuro.svg"><img src="assets/stack/sqlite-claro.svg" alt="SQLite"></picture>
 </p>
 
 <p align="center">
 <sub><b>APPS E VÍDEO</b></sub>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/electron-escuro.svg"><img src="assets/stack/electron-claro.svg" alt="Electron" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/tauri-escuro.svg"><img src="assets/stack/tauri-claro.svg" alt="Tauri" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/remotion-escuro.svg"><img src="assets/stack/remotion-claro.svg" alt="Remotion" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ffmpeg-escuro.svg"><img src="assets/stack/ffmpeg-claro.svg" alt="FFmpeg" width="88"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/electron-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/electron-escuro.svg"><img src="assets/stack/electron-claro.svg" alt="Electron"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/tauri-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/tauri-escuro.svg"><img src="assets/stack/tauri-claro.svg" alt="Tauri"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/remotion-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/remotion-escuro.svg"><img src="assets/stack/remotion-claro.svg" alt="Remotion"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/ffmpeg-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/ffmpeg-escuro.svg"><img src="assets/stack/ffmpeg-claro.svg" alt="FFmpeg"></picture>
 </p>
 
 <p align="center">
 <sub><b>INFRAESTRUTURA</b></sub>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/linux-escuro.svg"><img src="assets/stack/linux-claro.svg" alt="Linux" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nginx-escuro.svg"><img src="assets/stack/nginx-claro.svg" alt="Nginx" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/pm2-escuro.svg"><img src="assets/stack/pm2-claro.svg" alt="PM2" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cloudflare-escuro.svg"><img src="assets/stack/cloudflare-claro.svg" alt="Cloudflare" width="88"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/linux-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/linux-escuro.svg"><img src="assets/stack/linux-claro.svg" alt="Linux"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/nginx-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/nginx-escuro.svg"><img src="assets/stack/nginx-claro.svg" alt="Nginx"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/pm2-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/pm2-escuro.svg"><img src="assets/stack/pm2-claro.svg" alt="PM2"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/cloudflare-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/cloudflare-escuro.svg"><img src="assets/stack/cloudflare-claro.svg" alt="Cloudflare"></picture>
 </p>
 
 <p align="center">
 <sub><b>IA NO PRODUTO</b></sub>
 <br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/claude-escuro.svg"><img src="assets/stack/claude-claro.svg" alt="Claude" width="88"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack/gemini-escuro.svg"><img src="assets/stack/gemini-claro.svg" alt="Gemini" width="88"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/claude-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/claude-escuro.svg"><img src="assets/stack/claude-claro.svg" alt="Claude"></picture>
+<picture><source media="(max-width: 540px)" srcset="assets/stack/gemini-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack/gemini-escuro.svg"><img src="assets/stack/gemini-claro.svg" alt="Gemini"></picture>
 </p>
 
 ### Atividade

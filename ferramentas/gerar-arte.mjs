@@ -418,9 +418,9 @@ const PRODUTOS = [
 ];
 
 async function cartaoProduto(p, t) {
-  const L = 280, A = 316;
+  const L = 272, A = 316;
   const d = new Desenho(L, A, `${p.nome}: ${p.texto}`);
-  const cx = 8, cy = 8, cl = 264, ca = 300, raio = 16;
+  const cx = 8, cy = 8, cl = 256, ca = 300, raio = 16;
   d.def(`<clipPath id="recorte"><rect x="${cx}" y="${cy}" width="${cl}" height="${ca}" rx="${raio}"/></clipPath>`);
   d.def(`<radialGradient id="brilho"><stop offset="0" stop-color="${t.frio1}" stop-opacity="${num(t.brilhoFrio * 0.7)}"/><stop offset="1" stop-color="${t.frio1}" stop-opacity="0"/></radialGradient>`);
   d.add(`<rect x="${cx}" y="${cy}" width="${cl}" height="${ca}" rx="${raio}" fill="${t.fundo}"/>`);
@@ -459,7 +459,7 @@ function iconeSimple(slug) {
 
 const STACK = [
   ['Linguagens', [['JavaScript', iconeSimple('javascript')], ['TypeScript', iconeSimple('typescript')], ['PHP', iconeSimple('php')], ['Lua', iconeSimple('lua')]]],
-  ['Back-end e dados', [['Node.js', iconeSimple('nodedotjs')], ['Express', iconeSimple('express')], ['Next.js', iconeSimple('nextdotjs')], ['MariaDB', iconeSimple('mariadb')], ['SQLite', iconeSimple('sqlite')]]],
+  ['Back-end e dados', [['Node.js', iconeSimple('nodedotjs')], ['Express', iconeSimple('express')], ['MariaDB', iconeSimple('mariadb')], ['SQLite', iconeSimple('sqlite')]]],
   ['Apps e vídeo', [['Electron', iconeSimple('electron')], ['Tauri', iconeSimple('tauri')], ['Remotion', { tipo: 'traco', svg: desenhoLucide('clapperboard') }], ['FFmpeg', iconeSimple('ffmpeg')]]],
   ['Infraestrutura', [['Linux', iconeSimple('linux')], ['Nginx', iconeSimple('nginx')], ['PM2', iconeSimple('pm2')], ['Cloudflare', iconeSimple('cloudflare')]]],
   ['IA no produto', [['Claude', iconeSimple('claude')], ['Gemini', iconeSimple('googlegemini')]]],
@@ -467,19 +467,27 @@ const STACK = [
 
 const slug = (nome) => nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-async function ladrilho(nome, icone, t) {
-  const L = 88, A = 96;
-  const d = new Desenho(L, A, nome);
-  d.add(`<rect x="16.5" y="4.5" width="55" height="55" rx="14" fill="${t.superficie}" stroke="${t.borda}"/>`);
+// Computador: 88 px de largura. Celular: 64 px, para caberem 4 por linha até em tela de 360 px.
+const LADRILHO = {
+  pc: { L: 88, A: 96, lado: 56, topo: 4, icone: 26, rotulo: 12, base: 83, raio: 14 },
+  celular: { L: 64, A: 76, lado: 44, topo: 3, icone: 21, rotulo: 11, base: 66, raio: 11 },
+};
+
+function ladrilho(nome, icone, t, formato) {
+  const m = LADRILHO[formato];
+  const d = new Desenho(m.L, m.A, nome);
+  const x = (m.L - m.lado) / 2;
+  d.add(`<rect x="${x + 0.5}" y="${m.topo + 0.5}" width="${m.lado - 1}" height="${m.lado - 1}" rx="${m.raio}" fill="${t.superficie}" stroke="${t.borda}"/>`);
+  const deslocamento = `translate(${num(x + (m.lado - m.icone) / 2)} ${num(m.topo + (m.lado - m.icone) / 2)}) scale(${num(m.icone / 24)})`;
   if (icone.tipo === 'preenchido') {
-    d.add(`<path transform="translate(31 19) scale(${num(26 / 24)})" d="${icone.path}" fill="${t.texto}"/>`);
+    d.add(`<path transform="${deslocamento}" d="${icone.path}" fill="${t.texto}"/>`);
   } else {
-    d.add(`<g transform="translate(31 19) scale(${num(26 / 24)})" fill="none" stroke="${t.texto}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icone.svg}</g>`);
+    d.add(`<g transform="${deslocamento}" fill="none" stroke="${t.texto}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icone.svg}</g>`);
   }
-  const estilo = { peso: 500, tam: 12 };
-  d.texto(nome, { x: 44, y: 83, ...estilo, cor: t.suave, ancora: 'middle' });
-  if (largura(nome, estilo) > L - 4) conflitos.push(`ícone ${nome}: rótulo largo demais`);
-  return d.montar();
+  const estilo = { peso: 500, tam: m.rotulo };
+  d.texto(nome, { x: m.L / 2, y: m.base, ...estilo, cor: t.suave, ancora: 'middle' });
+  if (largura(nome, estilo) > m.L - 4) conflitos.push(`ícone ${nome} (${formato}): rótulo largo demais`);
+  return d;
 }
 
 // ---------- fonte do cartão de atividade (usada pela Action) ----------
@@ -509,17 +517,18 @@ function imagemTemaCelular({ base, alt, largura: L = '100%', pasta = 'assets', c
   // a versão de celular escolhe o tema por dentro (ver combinarTemas) e vem antes das outras
   if (celular) fontes.push(`<source media="(max-width: 540px)" srcset="${caminho(`${base}-celular.svg`)}">`);
   fontes.push(`<source media="(prefers-color-scheme: dark)" srcset="${caminho(`${base}-escuro.svg`)}">`);
-  return `<picture>${fontes.join('')}<img src="${caminho(`${base}-claro.svg`)}" alt="${alt}" width="${L}"></picture>`;
+  return `<picture>${fontes.join('')}<img src="${caminho(`${base}-claro.svg`)}" alt="${alt}"${L ? ` width="${L}"` : ''}></picture>`;
 }
 
 function readme() {
   const cartoes = PRODUTOS.map((p) =>
-    `<a href="https://${p.site}">${imagemTemaCelular({ base: p.id, pasta: 'assets/produtos', celular: false, largura: 280, alt: `${p.nome}: ${p.texto}` })}</a>`
+    `<a href="https://${p.site}">${imagemTemaCelular({ base: p.id, pasta: 'assets/produtos', celular: false, largura: 272, alt: `${p.nome}: ${p.texto}` })}</a>`
   ).join('\n');
 
   const stack = STACK.map(([grupo, itens]) => {
+    // sem largura fixa: cada versão (88 px no computador, 64 px no celular) aparece no próprio tamanho
     const icones = itens.map(([nome]) =>
-      imagemTemaCelular({ base: slug(nome), pasta: 'assets/stack', celular: false, largura: 88, alt: nome })
+      imagemTemaCelular({ base: slug(nome), pasta: 'assets/stack', largura: null, alt: nome })
     ).join('\n');
     return `<p align="center">\n<sub><b>${grupo.toUpperCase()}</b></sub>\n<br>\n${icones}\n</p>`;
   }).join('\n\n');
@@ -573,10 +582,16 @@ for (const [nomeTema, t] of Object.entries(TEMAS)) {
   gravados.push(await gravar(`assets/banner-${nomeTema}.svg`, bannerPC(t)));
   for (const p of PRODUTOS) gravados.push(await gravar(`assets/produtos/${p.id}-${nomeTema}.svg`, cartaoProduto(p, t)));
   for (const [, itens] of STACK) {
-    for (const [nome, icone] of itens) gravados.push(await gravar(`assets/stack/${slug(nome)}-${nomeTema}.svg`, ladrilho(nome, icone, t)));
+    for (const [nome, icone] of itens) gravados.push(await gravar(`assets/stack/${slug(nome)}-${nomeTema}.svg`, ladrilho(nome, icone, t, 'pc').montar()));
   }
 }
 gravados.push(await gravar('assets/banner-celular.svg', combinarTemas(bannerCelular(TEMAS.claro), bannerCelular(TEMAS.escuro))));
+for (const [, itens] of STACK) {
+  for (const [nome, icone] of itens) {
+    const arquivo = `assets/stack/${slug(nome)}-celular.svg`;
+    gravados.push(await gravar(arquivo, combinarTemas(ladrilho(nome, icone, TEMAS.claro, 'celular'), ladrilho(nome, icone, TEMAS.escuro, 'celular'))));
+  }
+}
 gravados.push(await gravar('.github/scripts/fonte-atividade.json', fonteAtividade()));
 gravados.push(await gravar('README.md', readme()));
 
