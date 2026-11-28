@@ -1,4 +1,4 @@
-<a href="https://yuri.conneia.com.br"><picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="assets/banner-celular-escuro.svg"><source media="(max-width: 540px)" srcset="assets/banner-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg"><img src="assets/banner-claro.svg" alt="Yuri Rodrigues, desenvolvedor full stack em Brasília: produto inteiro, do banco ao deploy." width="100%"></picture></a>
+<a href="https://yuri.conneia.com.br"><picture><source media="(max-width: 540px)" srcset="assets/banner-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-escuro.svg"><img src="assets/banner-claro.svg" alt="Yuri Rodrigues, desenvolvedor full stack em Brasília: produto inteiro, do banco ao deploy." width="100%"></picture></a>
 
 Sou CTO da [EncryptHost](https://encrypthost.com.br) e construo produto inteiro, sozinho e com IA: desenho a tela, escrevo o back-end, modelo o banco, cuido do servidor e testo de ponta a ponta antes de cada deploy. Os três produtos abaixo estão no ar e atendem clientes de verdade.
 
@@ -65,7 +65,7 @@ Sou CTO da [EncryptHost](https://encrypthost.com.br) e construo produto inteiro,
 ### Atividade
 
 <p align="center">
-<picture><source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-celular-escuro.svg"><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-celular-claro.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-escuro.svg"><img src="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-claro.svg" alt="Atividade no GitHub: contribuições no último ano, dias com contribuição e sequências." width="100%"></picture>
+<picture><source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-celular.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-escuro.svg"><img src="https://raw.githubusercontent.com/MwEqr/MwEqr/output/atividade-claro.svg" alt="Atividade no GitHub: contribuições no último ano, dias com contribuição e sequências." width="100%"></picture>
 </p>
 
 <p align="center">

@@ -22,7 +22,7 @@ node ferramentas/node_modules/generate-snake-animation/cli.js --github_user="$US
   --output="$TEMP/cobrinha-escuro.svg?palette=github-dark&color_snake=#EA5852"
 USUARIO="$USUARIO" node .github/scripts/atividade.mjs "$TEMP"
 
-for nome in cobrinha-claro cobrinha-escuro atividade-claro atividade-escuro atividade-celular-claro atividade-celular-escuro; do
+for nome in cobrinha-claro cobrinha-escuro atividade-claro atividade-escuro atividade-celular; do
   [ -s "$TEMP/$nome.svg" ] || { echo "erro: faltou $nome.svg"; exit 1; }
 done
 

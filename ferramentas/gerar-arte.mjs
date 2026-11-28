@@ -179,28 +179,59 @@ class Desenho {
   estilo(css) { this.css.push(css); }
 
   async montar() {
-    const faces = [];
-    for (const [chave, letras] of this.usos) {
-      const [familia, peso] = chave.split('|');
-      const sub = await subsetFont(fs.readFileSync(FONTES[familia][peso]), [...letras].join('') + ' ', { targetFormat: 'woff2' });
-      faces.push(`@font-face{font-family:"${NOME_FAMILIA[familia]}";font-weight:${peso};src:url(data:font/woff2;base64,${sub.toString('base64')}) format("woff2")}`);
-    }
-    const css = [
-      ...faces,
-      `text{font-family:"${NOME_FAMILIA.sans}",${PILHA.sans}}`,
-      `.m{font-family:"${NOME_FAMILIA.mono}",${PILHA.mono}}`,
-      ...this.css,
-    ].join('');
-    return [
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${this.largura}" height="${this.altura}" viewBox="0 0 ${this.largura} ${this.altura}" role="img">`,
-      `<title>${esc(this.titulo)}</title>`,
-      `<style>${css}</style>`,
+    return svgFinal(this, await estiloComFontes(this.usos, this.css), [
       this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '',
       ...this.partes,
-      '</svg>',
-      '',
-    ].join('\n');
+    ]);
   }
+}
+
+async function estiloComFontes(usos, cssExtra) {
+  const faces = [];
+  for (const [chave, letras] of usos) {
+    const [familia, peso] = chave.split('|');
+    const sub = await subsetFont(fs.readFileSync(FONTES[familia][peso]), [...letras].join('') + ' ', { targetFormat: 'woff2' });
+    faces.push(`@font-face{font-family:"${NOME_FAMILIA[familia]}";font-weight:${peso};src:url(data:font/woff2;base64,${sub.toString('base64')}) format("woff2")}`);
+  }
+  return [
+    ...faces,
+    `text{font-family:"${NOME_FAMILIA.sans}",${PILHA.sans}}`,
+    `.m{font-family:"${NOME_FAMILIA.mono}",${PILHA.mono}}`,
+    ...new Set(cssExtra),
+  ].join('');
+}
+
+function svgFinal(d, css, corpo) {
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${d.largura}" height="${d.altura}" viewBox="0 0 ${d.largura} ${d.altura}" role="img">`,
+    `<title>${esc(d.titulo)}</title>`,
+    `<style>${css}</style>`,
+    ...corpo.filter(Boolean),
+    '</svg>',
+    '',
+  ].join('\n');
+}
+
+// Um arquivo só com os dois temas, para a imagem de celular: o GitHub, com o tema da conta fixo,
+// reescreve o "media" de toda fonte que cita prefers-color-scheme, então a versão de celular não
+// pode citar o tema no README. Ela escolhe o tema por dentro. As definições ficam fora dos grupos
+// escondidos, porque gradiente dentro de display:none deixa de pintar em alguns navegadores.
+async function combinarTemas(claro, escuro) {
+  const prefixar = (s) => s.replace(/id="([^"]+)"/g, 'id="e-$1"').replace(/url\(#([^)]+)\)/g, 'url(#e-$1)');
+  const usos = new Map();
+  for (const d of [claro, escuro]) {
+    for (const [chave, letras] of d.usos) {
+      if (!usos.has(chave)) usos.set(chave, new Set());
+      for (const c of letras) usos.get(chave).add(c);
+    }
+  }
+  const alternar = '.te{display:none}@media (prefers-color-scheme:dark){.tc{display:none}.te{display:inline}}';
+  const css = await estiloComFontes(usos, [...claro.css, ...escuro.css, alternar]);
+  return svgFinal(claro, css, [
+    `<defs>${claro.defs.join('')}${prefixar(escuro.defs.join(''))}</defs>`,
+    `<g class="tc">${claro.partes.join('\n')}</g>`,
+    `<g class="te">${prefixar(escuro.partes.join('\n'))}</g>`,
+  ]);
 }
 
 // ---------- peças comuns ----------
@@ -329,7 +360,7 @@ async function bannerPC(t) {
   return d.montar();
 }
 
-async function bannerCelular(t) {
+function bannerCelular(t) {
   const L = 720, A = 960;
   const d = new Desenho(L, A, `${NOME}, desenvolvedor full stack`);
   fundoDeProduto(d, t, {
@@ -358,7 +389,7 @@ async function bannerCelular(t) {
   semColisao('banner celular: chamada', fimChamada, limite);
   const topoJanela = topoChamada + 60 + 52;
   janelaDeploy(d, t, { x, y: topoJanela, largura: L - 2 * x, altura: A - topoJanela - 52, tam: 25, barra: 62, passo: 58 });
-  return d.montar();
+  return d;
 }
 
 // ---------- cartões dos produtos ----------
@@ -475,10 +506,8 @@ async function fonteAtividade() {
 function imagemTemaCelular({ base, alt, largura: L = '100%', pasta = 'assets', celular = true, url = null }) {
   const caminho = (nome) => (url ? `${url}/${nome}` : `${pasta}/${nome}`);
   const fontes = [];
-  if (celular) {
-    fontes.push(`<source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="${caminho(`${base}-celular-escuro.svg`)}">`);
-    fontes.push(`<source media="(max-width: 540px)" srcset="${caminho(`${base}-celular-claro.svg`)}">`);
-  }
+  // a versão de celular escolhe o tema por dentro (ver combinarTemas) e vem antes das outras
+  if (celular) fontes.push(`<source media="(max-width: 540px)" srcset="${caminho(`${base}-celular.svg`)}">`);
   fontes.push(`<source media="(prefers-color-scheme: dark)" srcset="${caminho(`${base}-escuro.svg`)}">`);
   return `<picture>${fontes.join('')}<img src="${caminho(`${base}-claro.svg`)}" alt="${alt}" width="${L}"></picture>`;
 }
@@ -542,12 +571,12 @@ conferirContrastes();
 const gravados = [];
 for (const [nomeTema, t] of Object.entries(TEMAS)) {
   gravados.push(await gravar(`assets/banner-${nomeTema}.svg`, bannerPC(t)));
-  gravados.push(await gravar(`assets/banner-celular-${nomeTema}.svg`, bannerCelular(t)));
   for (const p of PRODUTOS) gravados.push(await gravar(`assets/produtos/${p.id}-${nomeTema}.svg`, cartaoProduto(p, t)));
   for (const [, itens] of STACK) {
     for (const [nome, icone] of itens) gravados.push(await gravar(`assets/stack/${slug(nome)}-${nomeTema}.svg`, ladrilho(nome, icone, t)));
   }
 }
+gravados.push(await gravar('assets/banner-celular.svg', combinarTemas(bannerCelular(TEMAS.claro), bannerCelular(TEMAS.escuro))));
 gravados.push(await gravar('.github/scripts/fonte-atividade.json', fonteAtividade()));
 gravados.push(await gravar('README.md', readme()));
 

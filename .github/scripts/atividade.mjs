@@ -1,5 +1,6 @@
-// Gera o cartão de atividade do perfil (claro, escuro, PC e celular) a partir do
-// gráfico público de contribuições. Roda na Action, sem dependências.
+// Gera o cartão de atividade do perfil a partir do gráfico público de contribuições:
+// atividade-claro.svg e atividade-escuro.svg para o computador e atividade-celular.svg,
+// que escolhe o tema por dentro. Roda sem dependências.
 //
 // Uso: GITHUB_TOKEN=... USUARIO=MwEqr node .github/scripts/atividade.mjs <pasta-de-saida>
 
@@ -75,6 +76,21 @@ function largura(texto, peso, tam, esp = 0) {
   return (soma * tam) / FONTE.unidadesPorEm + esp * [...texto].length;
 }
 
+function quebrar(conteudo, maximo, peso, tam) {
+  const linhas = [];
+  let atual = '';
+  for (const palavra of conteudo.split(' ')) {
+    const tentativa = atual ? `${atual} ${palavra}` : palavra;
+    if (largura(tentativa, peso, tam) <= maximo) atual = tentativa;
+    else {
+      if (atual) linhas.push(atual);
+      atual = palavra;
+    }
+  }
+  if (atual) linhas.push(atual);
+  return linhas;
+}
+
 function esc(texto) {
   return String(texto)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -92,18 +108,23 @@ function texto(conteudo, { x, y, peso = 400, tam, cor, esp = 0, ancora = 'start'
     + `>${esc(conteudo)}</text>`;
 }
 
-function cabecalho(largura, altura, titulo, pesos) {
-  const faces = pesos.map((p) => `@font-face{font-family:"${FONTE.familia}";font-weight:${p};src:url(data:font/woff2;base64,${FONTE.pesos[p].woff2}) format("woff2")}`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}" role="img">\n`
+// ---------- desenho ----------
+
+function cabecalho(L, A, titulo, cssExtra = '') {
+  const faces = [400, 600, 700].map((p) => `@font-face{font-family:"${FONTE.familia}";font-weight:${p};src:url(data:font/woff2;base64,${FONTE.pesos[p].woff2}) format("woff2")}`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}" role="img">\n`
     + `<title>${esc(titulo)}</title>\n`
-    + `<style>${faces}text{font-family:"${FONTE.familia}",${FONTE.pilha}}</style>\n`;
+    + `<style>${faces}text{font-family:"${FONTE.familia}",${FONTE.pilha}}${cssExtra}</style>\n`;
 }
 
-function fundo(t, L, A) {
-  return `<defs><clipPath id="recorte"><rect width="${L}" height="${A}" rx="16"/></clipPath>`
-    + `<radialGradient id="brilho"><stop offset="0" stop-color="${t.frio}" stop-opacity="${t.brilho}"/><stop offset="1" stop-color="${t.frio}" stop-opacity="0"/></radialGradient></defs>\n`
-    + `<rect width="${L}" height="${A}" rx="16" fill="${t.fundo}"/>\n`
-    + `<g clip-path="url(#recorte)"><ellipse cx="${L * 0.12}" cy="0" rx="${L * 0.45}" ry="${A * 0.9}" fill="url(#brilho)"/></g>\n`
+function defsFundo(t, L, A) {
+  return `<clipPath id="recorte"><rect width="${L}" height="${A}" rx="16"/></clipPath>`
+    + `<radialGradient id="brilho"><stop offset="0" stop-color="${t.frio}" stop-opacity="${t.brilho}"/><stop offset="1" stop-color="${t.frio}" stop-opacity="0"/></radialGradient>`;
+}
+
+function corpoFundo(t, L, A) {
+  return `<rect width="${L}" height="${A}" rx="16" fill="${t.fundo}"/>\n`
+    + `<g clip-path="url(#recorte)"><ellipse cx="${n(L * 0.12)}" cy="0" rx="${n(L * 0.45)}" ry="${n(A * 0.9)}" fill="url(#brilho)"/></g>\n`
     + `<rect x=".5" y=".5" width="${L - 1}" height="${A - 1}" rx="15.5" fill="none" stroke="${t.borda}"/>\n`;
 }
 
@@ -118,10 +139,11 @@ function numero(m, { x, y, tamNumero, tamUnidade, t }) {
 }
 
 const problemas = [];
+const TITULO = 'Atividade no GitHub';
 
 function cartaoPC(metricas, t, quando) {
   const L = 880, A = 188;
-  let svg = cabecalho(L, A, 'Atividade no GitHub', [400, 600, 700]) + fundo(t, L, A);
+  let svg = cabecalho(L, A, TITULO) + `<defs>${defsFundo(t, L, A)}</defs>\n` + corpoFundo(t, L, A);
   svg += texto('ATIVIDADE NO GITHUB', { x: 32, y: 44, peso: 600, tam: 12, esp: 1.5, cor: t.acentoTexto });
   svg += texto(`atualizado em ${quando}`, { x: L - 32, y: 44, tam: 12, cor: t.suave, ancora: 'end' });
   const coluna = (L - 64) / metricas.length;
@@ -137,24 +159,11 @@ function cartaoPC(metricas, t, quando) {
   return svg + '</svg>\n';
 }
 
-function quebrar(conteudo, maximo, peso, tam) {
-  const linhas = [];
-  let atual = '';
-  for (const palavra of conteudo.split(' ')) {
-    const tentativa = atual ? `${atual} ${palavra}` : palavra;
-    if (largura(tentativa, peso, tam) <= maximo) atual = tentativa;
-    else {
-      if (atual) linhas.push(atual);
-      atual = palavra;
-    }
-  }
-  if (atual) linhas.push(atual);
-  return linhas;
-}
+const CELULAR = { L: 640, A: 506 };
 
-function cartaoCelular(metricas, t, quando) {
-  const L = 640, A = 506;
-  let svg = cabecalho(L, A, 'Atividade no GitHub', [400, 600, 700]) + fundo(t, L, A);
+function corpoCelular(metricas, t, quando) {
+  const { L, A } = CELULAR;
+  let svg = corpoFundo(t, L, A);
   svg += texto('ATIVIDADE NO GITHUB', { x: 44, y: 72, peso: 600, tam: 22, esp: 2.4, cor: t.acentoTexto });
   svg += `<path d="M${L / 2} 112V422M44 282H${L - 44}" stroke="${t.borda}"/>\n`;
   metricas.forEach((m, i) => {
@@ -170,7 +179,20 @@ function cartaoCelular(metricas, t, quando) {
     linhas.forEach((l, k) => { svg += texto(l, { x, y: y + 42 + k * 30, tam: 23, cor: t.suave }); });
   });
   svg += texto(`atualizado em ${quando}`, { x: 44, y: A - 34, tam: 20, cor: t.suave });
-  return svg + '</svg>\n';
+  return svg;
+}
+
+// Um arquivo só com os dois temas: o README não pode citar o tema na versão de celular
+// (o GitHub reescreve essas fontes quando a conta tem tema fixo), então ela escolhe por dentro.
+function cartaoCelular(metricas, quando) {
+  const { L, A } = CELULAR;
+  const prefixar = (s) => s.replace(/id="([^"]+)"/g, 'id="e-$1"').replace(/url\(#([^)]+)\)/g, 'url(#e-$1)');
+  const alternar = '.te{display:none}@media (prefers-color-scheme:dark){.tc{display:none}.te{display:inline}}';
+  return cabecalho(L, A, TITULO, alternar)
+    + `<defs>${defsFundo(TEMAS.claro, L, A)}${prefixar(defsFundo(TEMAS.escuro, L, A))}</defs>\n`
+    + `<g class="tc">\n${corpoCelular(metricas, TEMAS.claro, quando)}</g>\n`
+    + `<g class="te">\n${prefixar(corpoCelular(metricas, TEMAS.escuro, quando))}</g>\n`
+    + '</svg>\n';
 }
 
 // ---------- execução ----------
@@ -184,13 +206,15 @@ const metricas = [
 ];
 const quando = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
 
-fs.mkdirSync(pastaSaida, { recursive: true });
-for (const [nome, t] of Object.entries(TEMAS)) {
-  fs.writeFileSync(path.join(pastaSaida, `atividade-${nome}.svg`), cartaoPC(metricas, t, quando));
-  fs.writeFileSync(path.join(pastaSaida, `atividade-celular-${nome}.svg`), cartaoCelular(metricas, t, quando));
-}
+const arquivos = {
+  'atividade-claro.svg': cartaoPC(metricas, TEMAS.claro, quando),
+  'atividade-escuro.svg': cartaoPC(metricas, TEMAS.escuro, quando),
+  'atividade-celular.svg': cartaoCelular(metricas, quando),
+};
 if (problemas.length) {
   console.error(problemas.join('\n'));
   process.exit(1);
 }
+fs.mkdirSync(pastaSaida, { recursive: true });
+for (const [nome, svg] of Object.entries(arquivos)) fs.writeFileSync(path.join(pastaSaida, nome), svg);
 console.log(`atividade de ${usuario}: ${JSON.stringify(medida)} (${quando})`);
