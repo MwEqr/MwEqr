@@ -1,0 +1,17 @@
+{
+  "name": "perfil-mweqr-ferramentas",
+  "private": true,
+  "type": "module",
+  "description": "Gera a arte do README do perfil (banner, cartoes e icones) com fonte embutida.",
+  "scripts": {
+    "arte": "node gerar-arte.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "fontkit": "^3.0.0",
+    "lucide-static": "^1.83.0",
+    "simple-icons": "^16.38.1",
+    "subset-font": "^2.9.0"
+  }
+}
