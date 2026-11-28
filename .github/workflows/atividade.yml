@@ -2,6 +2,8 @@ name: Atividade do perfil
 
 # Refaz a cobrinha do gráfico de contribuições e o cartão de atividade
 # e publica os dois no ramo "output", de onde o README lê as imagens.
+# Enquanto o Actions estiver bloqueado na conta, o ferramentas/atualizar-atividade.sh
+# faz exatamente isso duas vezes por dia, fora daqui.
 on:
   schedule:
     - cron: "17 9,21 * * *"
