@@ -26,9 +26,13 @@ for nome in cobrinha-claro cobrinha-escuro atividade-claro atividade-escuro ativ
   [ -s "$TEMP/$nome.svg" ] || { echo "erro: faltou $nome.svg"; exit 1; }
 done
 
+# o commit do ramo output usa a mesma identidade do clone, sem gravar o e-mail neste arquivo público
+NOME_GIT="$(git -C "$RAIZ" config user.name)"
+EMAIL_GIT="$(git -C "$RAIZ" config user.email)"
+
 cd "$TEMP"
 git init -q -b output
 git add -A
-git -c user.name=MwEqr -c user.email=cedbrasil@outlook.com commit -q -m "Atualiza a cobrinha e o cartão de atividade"
+git -c user.name="$NOME_GIT" -c user.email="$EMAIL_GIT" commit -q -m "Atualiza a cobrinha e o cartão de atividade"
 git push -q -f https://github.com/MwEqr/MwEqr.git output
 echo "$(date '+%d/%m/%Y %H:%M') publicado no ramo output"
